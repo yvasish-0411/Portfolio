@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vinay Asish Yerramilli — Retail Planning &amp; Product Management</title>
+  <style>
+    :root { --bg:#f6f5f0; --card:#fff; --ink:#161614; --muted:#5b5b55; --accent:#14532d; --soft:#e6f2ea; --line:#e3e0d8; }
+    [data-theme="dark"] { --bg:#111312; --card:#191c1a; --ink:#f2f2ee; --muted:#a4a7a2; --accent:#6ee7a0; --soft:#193224; --line:#2a2f2c; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font:16px/1.6 system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); }
+    a { color:inherit; }
+    .nav { position:sticky; top:0; z-index:10; backdrop-filter:blur(10px); background:color-mix(in srgb,var(--bg) 88%,transparent); border-bottom:1px solid var(--line); }
+    .nav-in { max-width:960px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand { font-weight:700; text-decoration:none; }
+    .links { display:flex; align-items:center; gap:14px; font-size:14px; flex-wrap:wrap; }
+    .links a { text-decoration:none; color:var(--muted); }
+    .links a:hover { color:var(--ink); }
+    .wrap { max-width:960px; margin:0 auto; padding:44px 20px 80px; }
+    .tag { display:inline-block; font-size:13px; font-weight:600; color:var(--accent); background:var(--soft); padding:4px 11px; border-radius:999px; }
+    h1 { font-size:clamp(30px,5vw,46px); line-height:1.1; margin:14px 0 12px; letter-spacing:-0.025em; }
+    h2 { font-size:22px; margin:48px 0 14px; }
+    .lead { font-size:17px; color:var(--muted); max-width:68ch; margin:0 0 22px; }
+    .btns { display:flex; gap:10px; flex-wrap:wrap; }
+    .btn { cursor:pointer; font:inherit; font-size:14px; font-weight:600; padding:10px 15px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); text-decoration:none; }
+    .btn.primary { background:var(--accent); color:var(--bg); border-color:var(--accent); }
+    .btn.sm { padding:6px 10px; font-size:13px; }
+    .stats, .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); }
+    .stats { margin-top:26px; }
+    .grid { grid-template-columns:repeat(auto-fit,minmax(265px,1fr)); }
+    .stat, .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+    .stat strong { display:block; font-size:24px; line-height:1.2; }
+    .stat span, .meta, .card p, .step p { font-size:14px; color:var(--muted); }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .chip { background:var(--card); border:1px solid var(--line); padding:6px 12px; border-radius:999px; font-size:14px; }
+    .exp-card { cursor:pointer; text-align:left; font:inherit; color:inherit; width:100%; }
+    .exp-card:hover { border-color:var(--accent); }
+    .card h3 { margin:0 0 4px; font-size:17px; }
+    .card p { margin:8px 0 0; }
+    .more { display:inline-block; margin-top:12px; font-size:13px; font-weight:600; color:var(--accent); }
+    .timeline { display:grid; gap:10px; }
+    .step { display:grid; grid-template-columns:135px 1fr; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+    .when { font-size:13px; font-weight:700; color:var(--accent); }
+    .step p { margin:2px 0 0; }
+    .contact-bar { display:flex; gap:16px; flex-wrap:wrap; font-size:14px; color:var(--muted); margin-bottom:16px; }
+    dialog { width:min(540px,92vw); border:1px solid var(--line); border-radius:16px; background:var(--card); color:var(--ink); padding:22px; }
+    dialog::backdrop { background:rgba(0,0,0,.5); }
+    .dlg-head { display:flex; justify-content:space-between; align-items:start; gap:12px; }
+    .dlg-head h3 { margin:0; font-size:19px; }
+    dialog ul { padding-left:18px; margin:12px 0; }
+    dialog li { margin-bottom:6px; font-size:15px; }
+    label { display:block; font-size:13px; font-weight:600; margin:10px 0 4px; }
+    input, textarea { width:100%; font:inherit; font-size:14px; padding:9px 11px; border-radius:9px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
+    footer { margin-top:56px; padding-top:18px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    @media (max-width:600px) { .step { grid-template-columns:1fr; gap:4px; } }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-in">
+      <a class="brand" href="#top">Vinay Asish Yerramilli</a>
+      <nav class="links">
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#certifications">Credentials</a>
+        <a href="#journey">Journey</a>
+        <button class="btn sm" id="themeBtn" type="button">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <span class="tag">Admitted · MSc IPM · FH Upper Austria (Wels)</span>
+    <h1>Retail Planning, Inventory &amp; Product Management.</h1>
+    <p class="lead">7+ years across sports retail, fashion merchandising, and textile manufacturing. Heading to Wels, Austria (Prep Mar 2027 · MSc Sep 2027–2029) to pair commercial planning and SAP S/4HANA execution with product innovation.</p>
+    <div class="btns">
+      <button class="btn primary" id="openCv" type="button">Request CV</button>
+      <a class="btn" href="mailto:yvasish@gmail.com">Email</a>
+      <a class="btn" href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+    </div>
+
+    <section class="stats" aria-label="Highlights">
+      <div class="stat"><strong>7+ Years</strong><span>Sports retail, fashion &amp; textiles</span></div>
+      <div class="stat"><strong>130+ Stores</strong><span>Stock &amp; allocation planning at ABFRL</span></div>
+      <div class="stat"><strong>165 → 120 Days</strong><span>Stock cover reduction contributed</span></div>
+      <div class="stat"><strong>SAP S/4HANA</strong><span>Retail allocation (2021–2024)</span></div>
+    </section>
+
+    <h2>Skills &amp; Tools</h2>
+    <div class="chips">
+      <span class="chip">SAP S/4HANA</span>
+      <span class="chip">Inventory Availability &amp; Allocation</span>
+      <span class="chip">Replenishment Coordination</span>
+      <span class="chip">Assortment &amp; Pricing</span>
+      <span class="chip">KPI Reporting</span>
+      <span class="chip">Microsoft Excel</span>
+      <span class="chip">Power Query</span>
+      <span class="chip">PowerPoint</span>
+      <span class="chip">SQL (Foundational)</span>
+      <span class="chip">Python (Developing)</span>
+    </div>
+
+    <h2 id="experience">Where I've Worked</h2>
+    <div class="grid">
+      <button class="card exp-card" type="button" data-role="cult">
+        <h3>Retail Planner</h3>
+        <div class="meta">Cult Sport · Bengaluru · 05/2024 – 09/2026</div>
+        <p>Sales &amp; stock tracking, Excel dashboard reporting, availability monitoring, and replenishment follow-up.</p>
+        <span class="more">Open breakdown +</span>
+      </button>
+      <button class="card exp-card" type="button" data-role="abfrl">
+        <h3>Senior Executive — Allocation / Merchandising</h3>
+        <div class="meta">ABFRL (Allen Solly) · 05/2021 – 05/2024</div>
+        <p>130+ store stock planning in SAP S/4HANA, Excel, and Power Query; stock cover down from 165 to 120 days.</p>
+        <span class="more">Open breakdown +</span>
+      </button>
+      <button class="card exp-card" type="button" data-role="vardhman">
+        <h3>Senior Officer — Fabric Finishing</h3>
+        <div class="meta">Vardhman Fabrics · 07/2016 – 07/2018</div>
+        <p>Textile processing and finishing operations—materials, quality standards, and shift handovers.</p>
+        <span class="more">Open breakdown +</span>
+      </button>
+    </div>
+
+    <h2 id="education">Academic Background</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>MSc Innovation &amp; Product Management</h3>
+        <div class="meta">FH Upper Austria, Wels · Prep 03/2027–06/2027 · MSc 09/2027–09/2029</div>
+        <p>Admitted; starting with the preparatory semester before the main Master's programme.</p>
+      </div>
+      <div class="card">
+        <h3>MBA — Retail &amp; Fashion Merchandising</h3>
+        <div class="meta">FDDI, Hyderabad · 2018 – 2020</div>
+        <p>Commercial merchandising, assortment economics, and retail operations.</p>
+      </div>
+      <div class="card">
+        <h3>B.Tech — Textile Engineering</h3>
+        <div class="meta">CET, BPUT, Odisha · 2012 – 2016</div>
+        <p>Fibres, fabric production, finishing processes, and quality fundamentals.</p>
+      </div>
+    </div>
+
+    <h2 id="certifications">Credentials &amp; Languages</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>IELTS Academic — 6.5</h3>
+        <div class="meta">British Council · Listening 8.0 · Reading 6.0 · Writing 6.0 · Speaking 6.5</div>
+        <p>Full professional working proficiency in English.</p>
+      </div>
+      <div class="card">
+        <h3>German — A1 (In Progress)</h3>
+        <div class="meta">Target: A1 exam before Feb 2027</div>
+        <p>Building workplace basics ahead of arrival in Upper Austria.</p>
+      </div>
+      <div class="card">
+        <h3>Fundamentals of Digital Marketing</h3>
+        <div class="meta">Google · Issued Feb 2020</div>
+        <p>Channel fundamentals supporting omnichannel retail planning.</p>
+      </div>
+    </div>
+
+    <h2 id="journey">Journey</h2>
+    <div class="timeline">
+      <div class="step"><div class="when">2012 – 2016</div><div><strong>Odisha, India</strong><p>B.Tech in Textile Engineering at CET, BPUT.</p></div></div>
