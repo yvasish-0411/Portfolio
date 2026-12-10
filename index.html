@@ -145,3 +145,166 @@
         <button class="tab" role="tab" aria-selected="true" data-tab="alloc">01 · Allocation</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="cover">02 · Stock cover</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="markdown">03 · Markdown &amp; RTV</button>
+04 · Why MSc IPM
+
+Operating record
+Select a role
+05/2024 – 09/2026
+
+Retail Planner
+Cult Sport · Bengaluru
+
+Less
+
+• Reviewed sales, stock, and product movement to set weekly planning priorities.
+• Built structured Excel reports and dashboard-style summaries for operational review.
+• Tracked availability gaps and replenishment follow-up across stakeholders.
+Tools: Microsoft Excel · Dashboard reporting · Replenishment tracking
+
+05/2021 – 05/2024
+
+Senior Executive — Retail Allocation / Merchandising
+Aditya Birla Fashion & Retail Ltd. (Allen Solly)
+
+More
+
+• Supported stock allocation and replenishment across more than 130 stores.
+• Compared store-level sales against on-hand stock to flag size breaks and replenishment needs.
+• Contributed to lowering stock cover from 165 days to 120 days through tighter demand alignment.
+Tools: SAP S/4HANA · Microsoft Excel · Power Query
+
+07/2016 – 07/2018
+
+Senior Officer — Fabric Finishing / Textile Processing
+Vardhman Fabrics
+
+More
+
+• Worked on textile processing and fabric-finishing operations before moving into retail planning.
+• Learned how construction, finish tolerances, and handovers constrain cost and lead time.
+Domain: Fabric finishing · Quality standards · Production handovers
+
+Education
+2012 – 2029
+
+
+MSc Innovation & Product Management
+FH Upper Austria, Wels · Prep 03/2027–06/2027 · MSc 09/2027–09/2029
+Admitted; begins with the preparatory semester before the main Master's programme.
+MBA — Retail & Fashion Merchandising
+FDDI, Hyderabad · 2018 – 2020
+Assortment economics, buying logic, and multi-store retail execution.
+B.Tech — Textile Engineering
+CET, BPUT, Odisha · 2012 – 2016
+Material and process grounding that most commercial planners never get.
+Credentials
+Verified
+
+
+IELTS Academic — 6.5
+British Council · L 8.0 · R 6.0 · W 6.0 · S 6.5
+Working fluency in English across reporting and stakeholder alignment.
+German — A1 in progress
+Target: A1 exam before Feb 2027
+Building everyday and workplace basics ahead of Upper Austria.
+Fundamentals of Digital Marketing
+Google · Issued Feb 2020
+Demand-side context alongside physical store planning.
+Open to student roles in Upper Austria from 2027.
+Up to 20 hours/week in inventory planning, supply chain, pricing, or commercial analytics. Direct phone number shared once we connect.
+Request CV
+yvasish@gmail.com
+Vinay Asish Yerramilli
+Bengaluru → Wels, Austria
+
+Request full PDF CV
+Close
+
+Name
+Company
+Role / City
+Note
+Open email draft
+
+const stages = {
+alloc: {
+title: "Put depth where size demand actually sits",
+body: "Even distribution starves fast stores and clogs slow ones. Across 130+ stores at ABFRL, the job was reading rate of sale against on-hand stock before broken size curves killed conversion.",
+signal: "Store sell-through vs. size-level on-hand",
+tool: "SAP S/4HANA + Excel + Power Query"
+},
+cover: {
+title: "Treat stock cover as trapped working capital",
+body: "High cover hides bad bets until end-of-season. Tighter demand-led replenishment helped bring cover down from 165 days to 120 days.",
+signal: "165 → 120 days stock cover contributed",
+tool: "Exception tracking + replenishment cadence"
+},
+markdown: {
+title: "Move slow styles before discounting becomes panic",
+body: "Pricing, markdowns, planogram space, and RTV are one system: clear space early for winners instead of letting dead stock eat margin and wall capacity.",
+signal: "Ageing stock, space productivity, exit timing",
+tool: "Structured KPI summaries + stakeholder follow-up"
+},
+ipm: {
+title: "Move upstream from fixing buys to shaping products",
+body: "Textile engineering showed how goods are made; retail planning showed where they stall. MSc IPM at FH Upper Austria connects both to product strategy.",
+signal: "Prep Mar–Jun 2027 · MSc Sep 2027–Sep 2029",
+tool: "Commercial planning + SQL / Python (building)"
+}
+};
+const playView = document.getElementById("playView");
+function renderStage(key) {
+const s = stages[key];
+playView.innerHTML =
+<div><h3>${s.title}</h3><p>${s.body}</p></div> +
+<div class="play-meta"> +
+<div><small>What I watch</small>${s.signal}</div> +
+<div><small>How I work it</small>${s.tool}</div> +
+</div>;
+}
+renderStage("alloc");
+document.querySelectorAll(".tab").forEach((t) => {
+t.addEventListener("click", () => {
+document.querySelectorAll(".tab").forEach((x) => x.setAttribute("aria-selected", "false"));
+t.setAttribute("aria-selected", "true");
+renderStage(t.dataset.tab);
+});
+});
+document.querySelectorAll(".row-btn").forEach((btn) => {
+btn.addEventListener("click", () => {
+const open = btn.getAttribute("aria-expanded") === "true";
+btn.setAttribute("aria-expanded", String(!open));
+btn.querySelector(".toggle").textContent = open ? "More" : "Less";
+btn.nextElementSibling.hidden = open;
+});
+});
+const dlg = document.getElementById("cvDlg");
+document.getElementById("openCv").onclick = () => dlg.showModal();
+document.getElementById("openCv2").onclick = () => dlg.showModal();
+document.getElementById("closeCv").onclick = () => dlg.close();
+document.getElementById("cvForm").addEventListener("submit", (e) => {
+e.preventDefault();
+const body = [
+Name: ${document.getElementById("n").value},
+Company: ${document.getElementById("c").value},
+Role / City: ${document.getElementById("r").value},
+"",
+document.getElementById("m").value
+].join("\n");
+const subject = encodeURIComponent("CV Request — Vinay Asish Yerramilli");
+window.location.href = mailto:yvasish@https://gmail.com{subject}&body=${encodeURIComponent(body)};
+dlg.close();
+});
+const mode = document.getElementById("mode");
+function syncMode() {
+mode.textContent = document.documentElement.dataset.theme === "dark" ? "Light" : "Dark";
+}
+const saved = localStorage.getItem("theme");
+if (saved) document.documentElement.dataset.theme = saved;
+syncMode();
+mode.onclick = () => {
+const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+document.documentElement.dataset.theme = next;
+localStorage.setItem("theme", next);
+syncMode();
+};
